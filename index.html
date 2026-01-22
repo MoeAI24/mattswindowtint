@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matt’s Tint Shop | Where Your Mood Meets Your Windows</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Matt’s Tint Shop offers professional automotive window tint with precision installs, privacy, and same-day service. Call 8434728298.">
+  <link rel="stylesheet" href="mtt.css">
+</head>
+<body>
+
+<!-- INTRO VIDEO MODAL (best practice) -->
+<div id="introModal" class="video-modal" aria-hidden="true">
+  <div class="video-modal-inner" role="dialog" aria-modal="true" aria-label="Matt’s Tint Shop intro video">
+    <button class="video-close" id="closeIntro" aria-label="Close video">×</button>
+
+    <video id="introVideo" class="intro-video" playsinline preload="metadata" controls>
+      <source src="assets/video/intro.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="video-controls">
+      <button id="toggleMute" class="video-btn">Tap for sound</button>
+      <a class="video-btn video-call" href="tel:8434728298">Call (843) 472-8298</a>
+    </div>
+
+    <div class="video-note">
+      We start muted so it can auto‑play. Tap “Tap for sound” to enable audio.
+      You’ll only see this once per device (for a smoother experience).
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('introModal');
+    const vid = document.getElementById('introVideo');
+    const closeBtn = document.getElementById('closeIntro');
+    const muteBtn = document.getElementById('toggleMute');
+
+    // Show intro only once per device (can be cleared by browser storage)
+    const KEY = 'mtt_intro_seen_v2';
+    const alreadySeen = (() => {
+      try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    })();
+
+    function markSeen(){
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+
+    function openModal(){
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+
+      // Autoplay policy: start muted, then user can enable sound
+      vid.muted = true;
+      vid.volume = 1.0;
+
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Autoplay may be blocked; controls are visible so user can press play.
+        });
+      }
+    }
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      try { vid.pause(); } catch(e) {}
+      try { vid.currentTime = 0; } catch(e) {}
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // Toggle sound
+    muteBtn.addEventListener('click', () => {
+      vid.muted = false;
+      muteBtn.textContent = 'Sound on';
+      vid.play().catch(()=>{});
+    });
+
+    // Also enable sound on first user interaction anywhere
+    document.addEventListener('click', function enableSoundOnce(){
+      if (!modal.classList.contains('open')) return;
+      vid.muted = false;
+      muteBtn.textContent = 'Sound on';
+      vid.play().catch(()=>{});
+      document.removeEventListener('click', enableSoundOnce);
+    });
+
+    // Auto-close when video ends
+    vid.addEventListener('ended', closeModal);
+
+    window.addEventListener('load', () => {
+      if (alreadySeen) return;
+      markSeen();
+      openModal();
+    });
+  })();
+</script>
+
+
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="index.html">Matt’s Tint Shop</a>
+    <div class="navlinks">
+      
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Pricing</a>
+      <a href="index.html#how-to">How‑To</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="residential.html">Home Tint</a>
+      <a href="commercial.html">Business Tint</a>
+      <a class="navcall" href="tel:8434728298">Call (843) 472-8298</a>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="badge">Matt’s Tint Shop (MTT)</div>
+    <h1>Your Car’s Mood Matters.</h1>
+    <p>Professional window tint with precision, privacy, and clean energy.</p>
+    <div class="hero-cta-row">
+      <a href="tel:8434728298" class="cta-btn">Call 8434728298</a>
+      <a href="#services" class="cta-ghost">View Pricing</a>
+    </div>
+    <div class="hero-micro">Same-day appointments available • Dyed, Carbon, Ceramic</div>
+  </div>
+</section>
+
+<!-- WHY MTT -->
+<section class="why" id="why">
+  <div class="why-container">
+    <div class="why-image">
+      <img src="assets/img/mtt/matt-install.jpg" alt="Matt installing professional window tint">
+    </div>
+    <div class="why-text">
+      <h2>Why Matt’s Tint Shop</h2>
+      <p>
+        This isn’t just tint. This is precision work done by experienced hands.
+        No bubbles. No shortcuts. No nonsense.
+      </p>
+      <ul>
+        <li>Clean, factory-style installs</li>
+        <li>Heat & UV protection</li>
+        <li>Same-day service available</li>
+        <li>Honest pricing</li>
+      </ul>
+      <a href="tel:8434728298" class="cta-secondary">Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES & PRICING -->
+<section class="services" id="services">
+  <div class="services-head">
+    <h2>Services & Pricing</h2>
+    <p>Transparent ranges based on vehicle size and film type. Call for an exact quote.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Standard Dyed Tint</h3>
+      <p class="price">$149 - $249</p>
+      <ul>
+        <li>Great entry-level tint</li>
+        <li>Reduces glare</li>
+        <li>Solid privacy for sedans & compacts</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h3>Carbon Film Tint</h3>
+      <p class="price">$249 - $399</p>
+      <ul>
+        <li>Richer black finish</li>
+        <li>No signal interference</li>
+        <li>Better heat reduction than dyed film</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h3>Ceramic Tint (Best Value)</h3>
+      <p class="price">$399 - $599</p>
+      <ul>
+        <li>Top-tier heat & UV rejection</li>
+        <li>Clearer visibility</li>
+        <li>Premium look + long life</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <h3>Windshield UV Protection</h3>
+      <p class="price">$99 - $149</p>
+      <ul>
+        <li>Legal glare reduction options</li>
+        <li>Protects dash & skin from UV</li>
+        <li>Ask about your local limits</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="services-cta">
+    <a href="tel:8434728298" class="cta-btn">Call 8434728298</a>
+    <div class="micro">Fleet / multi-vehicle pricing available • Ask about removals and upgrades</div>
+  </div>
+</section>
+
+
+<!-- HOW-TO / EDUCATION -->
+<section class="howto" id="how-to">
+  <div class="howto-inner">
+    <h2>Matt Explains What Tint Can Do</h2>
+    <p class="howto-intro">
+      Tint isn’t just about looks. When it’s done right, it solves real problems.
+      Here’s what I help people do every day — for cars, homes, and businesses.
+    </p>
+
+    <div class="howto-grid">
+      <div class="howto-card">
+        <h3>🚗 Automotive Window Tint</h3>
+        <p>
+          On cars, tint is about heat control, privacy, and comfort. I help drivers reduce interior heat,
+          protect seats and dashboards from UV damage, cut glare, and keep the cabin feeling calm.
+        </p>
+        <ul>
+          <li>Reduce heat & UV exposure</li>
+          <li>Cut glare for safer driving</li>
+          <li>Choose legal tint options that still look clean</li>
+          <li>Upgrade to carbon or ceramic for better performance</li>
+        </ul>
+      </div>
+
+      <div class="howto-card">
+        <h3>🏠 Residential Window Tint</h3>
+        <p>
+          For homes, tint is about comfort and efficiency. I help homeowners keep rooms cooler,
+          protect furniture and floors from fading, and add daytime privacy without making the house feel dark.
+        </p>
+        <ul>
+          <li>Lower heat coming through windows</li>
+          <li>Protect furniture, floors, and curtains</li>
+          <li>Daytime privacy while keeping natural light</li>
+          <li>Options for glare reduction in sunny rooms</li>
+        </ul>
+        <a class="howto-link" href="residential.html">Learn about home tint →</a>
+      </div>
+
+      <div class="howto-card">
+        <h3>🏢 Commercial & Business Tint</h3>
+        <p>
+          For businesses, tint is about savings and control. I help offices and storefronts stay cooler,
+          reduce glare on screens, and create a more comfortable experience for employees and customers.
+        </p>
+        <ul>
+          <li>Lower energy use and improve comfort</li>
+          <li>Reduce glare on monitors and TVs</li>
+          <li>Professional storefront appearance</li>
+          <li>Privacy options for offices and conference rooms</li>
+        </ul>
+        <a class="howto-link" href="commercial.html">Learn about business tint →</a>
+      </div>
+
+      <div class="howto-card">
+        <h3>🛡️ Security & Specialty Film</h3>
+        <p>
+          Specialty films can help hold glass together during impacts, storms, or accidents.
+          It’s an added layer of protection for homes and businesses.
+        </p>
+        <ul>
+          <li>Shatter resistance & added safety</li>
+          <li>Helps reduce glass hazards</li>
+          <li>Great for storefronts and street-facing windows</li>
+          <li>Ask about the right film for your goal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="howto-cta">
+      <p>
+        Not sure what you need? That’s my job. Call and I’ll walk you through options that actually work.
+      </p>
+      <a href="tel:8434728298" class="cta-btn">Call Matt at (843) 472-8298</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-container">
+    <h2>What Customers Are Saying</h2>
+    <p>Real installs. Real results. Real reviews.</p>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          “Cleanest tint job I’ve ever had. No bubbles, no mess, and Matt explained
+          everything before starting. Car feels way cooler now.”
+        </p>
+        <span class="reviewer">— James R.</span>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          “Same-day service and the ceramic tint made a huge difference.
+          Professional work from start to finish.”
+        </p>
+        <span class="reviewer">— Alicia M.</span>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          “You can tell Matt takes pride in his work.
+          Tint looks factory perfect.”
+        </p>
+        <span class="reviewer">— Brandon T.</span>
+      </div>
+    </div>
+
+    <a href="tel:8434728298" class="cta-btn reviews-cta">
+      Call 8434728298
+    </a>
+  </div>
+</section>
+
+
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <h2>Quick FAQ</h2>
+    <p class="faq-intro">Answers to common questions — if you want an exact recommendation, call <a href="tel:8434728298">(843) 472-8298</a>.</p>
+
+    <div class="faq-list">
+      
+    <details class="faq-item">
+      <summary>How long does tinting take?</summary>
+      <div class="faq-body">Most vehicles are done same day. Exact time depends on vehicle size and film type.</div>
+    </details>
+    
+
+    <details class="faq-item">
+      <summary>What’s the difference between dyed, carbon, and ceramic tint?</summary>
+      <div class="faq-body">Dyed is entry-level for privacy and glare. Carbon adds better heat performance and a richer look. Ceramic is the premium option with the strongest heat/UV rejection and clear visibility.</div>
+    </details>
+    
+
+    <details class="faq-item">
+      <summary>Will tint affect my phone, GPS, or radio signal?</summary>
+      <div class="faq-body">Quality carbon and ceramic films are designed to avoid signal interference. If you have concerns, ask and we’ll recommend the right film.</div>
+    </details>
+    
+
+    <details class="faq-item">
+      <summary>Can you tint home and business windows too?</summary>
+      <div class="faq-body">Yes. We install residential and commercial films for heat reduction, glare control, privacy, and security.</div>
+    </details>
+    
+
+    <details class="faq-item">
+      <summary>Is windshield tint legal?</summary>
+      <div class="faq-body">Rules vary by state. We’ll explain legal options and recommend compliant films for glare and UV protection.</div>
+    </details>
+    
+    </div>
+
+    <div class="faq-cta">
+      <a class="cta-btn" href="tel:8434728298">Call (843) 472-8298</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="shop-head">
+    <h2>Shop Tint Tools & Add‑Ons</h2>
+    <p>
+      Popular tools we recommend for installs, removals, and upgrades.
+      <span class="shop-note">Want us to install it for you? Call <a href="tel:8434728298">8434728298</a>.</span>
+    </p>
+
+    <div class="affiliate-disclaimer">
+      Disclosure: Some links may be affiliate links. If you buy through them, we may earn a small commission at no extra cost to you.
+    </div>
+  </div>
+
+  <div class="shop-grid">
+    <a class="shop-card" href="https://www.ebay.com/itm/296367661498" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">Hard Card Tool Kit (Felt Edge)</div>
+      <div class="shop-sub">Starter install essentials</div>
+      <div class="shop-price">Typical: $10–$25</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://aequalityfilm.com/products/ae-410-8-in-1-car-window-film-tint-tools-squeegee-scraper-install-kit-brand-ae-quality-film" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">8‑in‑1 Tint Install Kit</div>
+      <div class="shop-sub">Squeegees + scraper tools</div>
+      <div class="shop-price">Typical: $10–$20</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://geoshieldusa.com/products/thereach" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">Tri‑Edge “Reach” Tool</div>
+      <div class="shop-sub">Tight corners & edges</div>
+      <div class="shop-price">Typical: $25–$35</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://www.ebay.com/itm/317333416676" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">Gila Application Solution</div>
+      <div class="shop-sub">Slip + glass prep</div>
+      <div class="shop-price">Typical: $6–$12</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://www.vinylfrog.com/products/5-vlt-nano-ceramic-window-tint-film" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">Nano Ceramic Tint Film</div>
+      <div class="shop-sub">Premium heat rejection</div>
+      <div class="shop-price">Typical: $150–$250</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://www.walmart.com/ip/Car-Window-Tint-5-VLT-Nano-Ceramic-Roll-20-Inch-x-20-Ft-Automotive-Tint-Privacy-Sun-Glare-Protection-UV-Heat-Blocking-Scratch-Resistant-5-Layer/17321561216" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">DIY Ceramic Tint Roll (20&quot; x 20')</div>
+      <div class="shop-sub">Budget ceramic option</div>
+      <div class="shop-price">Typical: $10–$30</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://www.ebay.com/itm/397505562016" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">Laser Labs Enforcer II Tint Meter</div>
+      <div class="shop-sub">Measure VLT like a pro</div>
+      <div class="shop-price">Typical: $120–$200</div>
+      <div class="shop-btn">View</div>
+    </a>
+
+    <a class="shop-card" href="https://www.napaonline.com/en/p/BK_121104B" target="_blank" rel="nofollow noopener">
+      <div class="shop-title">Jumbo Windshield Sunshade</div>
+      <div class="shop-sub">Easy heat reduction add‑on</div>
+      <div class="shop-price">Typical: $12–$25</div>
+      <div class="shop-btn">View</div>
+    </a>
+  </div>
+
+  <div class="shop-cta">
+    <a class="cta-btn" href="tel:8434728298">Call 8434728298</a>
+    <div class="micro">Want a bundled “MTT Starter Kit”? Ask us on the phone.</div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-title">Matt’s Tint Shop (MTT)</div>
+    <div class="footer-tag">Privacy • Style • Energy</div>
+    <a class="footer-phone" href="tel:8434728298">8434728298</a>
+  </div>
+</footer>
+
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does tinting take?", "acceptedAnswer": {"@type": "Answer", "text": "Most vehicles are done same day. Exact time depends on vehicle size and film type."}}, {"@type": "Question", "name": "What’s the difference between dyed, carbon, and ceramic tint?", "acceptedAnswer": {"@type": "Answer", "text": "Dyed is entry-level for privacy and glare. Carbon adds better heat performance and a richer look. Ceramic is the premium option with the strongest heat/UV rejection and clear visibility."}}, {"@type": "Question", "name": "Will tint affect my phone, GPS, or radio signal?", "acceptedAnswer": {"@type": "Answer", "text": "Quality carbon and ceramic films are designed to avoid signal interference. If you have concerns, ask and we’ll recommend the right film."}}, {"@type": "Question", "name": "Can you tint home and business windows too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We install residential and commercial films for heat reduction, glare control, privacy, and security."}}, {"@type": "Question", "name": "Is windshield tint legal?", "acceptedAnswer": {"@type": "Answer", "text": "Rules vary by state. We’ll explain legal options and recommend compliant films for glare and UV protection."}}]}
+</script>
+
+</body>
+</html>
